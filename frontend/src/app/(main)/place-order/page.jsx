@@ -42,7 +42,7 @@ export default function PlaceOrderPage() {
     setFetching(true);
     Promise.all(
       cart.map((item) =>
-        fetch(`http://localhost:5000/api/products/get/${item._id}`)
+        fetch(`https://earthhandart-1.onrender.com'/api/products/get/${item._id}`)
           .then((res) => (res.ok ? res.json() : null))
           .then((data) => (data ? { ...data, quantity: item.quantity } : null))
       )
@@ -91,7 +91,7 @@ export default function PlaceOrderPage() {
         if (!loaded) throw new Error("Failed to load Razorpay SDK");
         // 2. Create Razorpay order on backend
         const razorRes = await fetch(
-          "http://localhost:5000/api/orders/create-razorpay-order",
+          "https://earthhandart-1.onrender.com/api/orders/create-razorpay-order",
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -112,7 +112,7 @@ export default function PlaceOrderPage() {
           handler: async function (response) {
             // On payment success, place the order in backend
             try {
-              const res = await fetch("http://localhost:5000/api/orders", {
+              const res = await fetch("https://earthhandart-1.onrender.com/api/orders", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(orderData),
@@ -150,7 +150,7 @@ export default function PlaceOrderPage() {
         return;
       }
       // Default: COD or UPI
-      const res = await fetch("http://localhost:5000/api/orders", {
+      const res = await fetch("https://earthhandart-1.onrender.com/api/orders", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(orderData),

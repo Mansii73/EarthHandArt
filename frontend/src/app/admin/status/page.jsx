@@ -10,7 +10,7 @@ export default function StatusPage() {
   useEffect(() => {
     setLoading(true);
     axios
-      .get("http://localhost:5000/api/products/getall")
+      .get("https://earthhandart-1.onrender.com/api/products/getall")
       .then((res) => {
         setProducts(res.data);
         setLoading(false);

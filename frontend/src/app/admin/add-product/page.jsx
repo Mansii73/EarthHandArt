@@ -9,7 +9,7 @@ import { TbUpload, TbPhoto, TbLoader, TbX } from 'react-icons/tb';
 
 const CLOUDINARY_CLOUD_NAME = process.env.REACT_APP_CLOUDINARY_CLOUD_NAME || 'dumdonjup';
 const CLOUDINARY_UPLOAD_PRESET = process.env.REACT_APP_CLOUDINARY_UPLOAD_PRESET || 'ecommerce';
-const API_BASE_URL = 'http://localhost:5000/api/products/add';
+const API_BASE_URL = 'https://earthhandart-1.onrender.com/api/products/add';
 
 const uploadImageToCloudinary = async (file) => {
   const formData = new FormData();

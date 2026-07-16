@@ -34,7 +34,7 @@ export default function SignUpPage() {
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 2000); // 2 second timeout
         
-        const response = await fetch('http://localhost:5000/api/products/getall', {
+        const response = await fetch('https://earthhandart-1.onrender.com/api/products/getall', {
           method: 'GET',
           signal: controller.signal
         });
@@ -132,7 +132,7 @@ export default function SignUpPage() {
             }
 
             try {
-              const res = await fetch('http://localhost:5000/api/users/register', {
+              const res = await fetch('https://earthhandart-1.onrender.com/api/users/register', {
                 method: 'POST',
                 headers: { 
                   'Content-Type': 'application/json',

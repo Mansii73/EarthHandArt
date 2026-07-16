@@ -16,7 +16,7 @@ export default function ProductDetailPage() {
   useEffect(() => {
     if (!id) return;
     setLoading(true);
-    fetch(`http://localhost:5000/api/products/get/${id}`)
+    fetch(`  "https://earthhandart-1.onrender.com/api/products/get/${id}`)
       .then((res) => {
         if (!res.ok) throw new Error("Product not found");
         return res.json();

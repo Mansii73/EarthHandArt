@@ -25,7 +25,7 @@ export default function EditProductPage({ params }) {
     if (id) {
       const fetchProduct = async () => {
         try {
-          const res = await axios.get(`http://localhost:5000/api/products/get/${id}`);
+          const res = await axios.get(`https://earthhandart-1.onrender.com/api/products/get/${id}`);
           setProduct(res.data);
         } catch (error) {
           console.error("Failed to fetch product:", error);
@@ -57,7 +57,7 @@ export default function EditProductPage({ params }) {
         enableReinitialize // This is important to update the form when `product` loads
         onSubmit={async (values, { setSubmitting }) => {
           try {
-            await axios.put(`http://localhost:5000/api/products/update/${id}`, values);
+            await axios.put(`https://earthhandart-1.onrender.com/api/products/update/${id}`, values);
             alert('Product updated successfully!');
             router.push('/admin/manage-product');
           } catch (err) {

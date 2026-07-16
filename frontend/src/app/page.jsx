@@ -50,8 +50,8 @@ export default function Home() {
     setLoading(true);
     setError(null);
     const url = selectedCategory
-      ? `http://localhost:5000/api/products/category/${encodeURIComponent(selectedCategory)}`
-      : "http://localhost:5000/api/products/getall";
+      ? `https://earthhandart-1.onrender.com/api/products/category/${encodeURIComponent(selectedCategory)}`
+      : "https://earthhandart-1.onrender.com/api/products/getall";
     fetch(url)
       .then(res => {
         if (!res.ok) {

@@ -21,8 +21,8 @@ export default function ManageProductPage() {
   const fetchProducts = async (category = "") => {
     try {
       const url = category
-        ? `http://localhost:5000/api/products/category/${encodeURIComponent(category)}`
-        : 'http://localhost:5000/api/products/getall';
+        ? `https://earthhandart-1.onrender.com/api/products/category/${encodeURIComponent(category)}`
+        : 'https://earthhandart-1.onrender.com/api/products/getall';
       const res = await fetch(url);
       const data = await res.json();
       setProducts(data);
@@ -38,7 +38,7 @@ export default function ManageProductPage() {
   const handleDelete = async (productId) => {
     if (window.confirm('Are you sure you want to delete this product?')) {
       try {
-        await fetch(`http://localhost:5000/api/products/delete/${productId}`, {
+        await fetch(`https://earthhandart-1.onrender.com/api/products/delete/${productId}`, {
           method: 'DELETE',
         });
         // Refresh the product list after deletion

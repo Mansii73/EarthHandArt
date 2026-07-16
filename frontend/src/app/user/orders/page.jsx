@@ -22,7 +22,7 @@ export default function UserOrdersPage() {
       return;
     }
     setFetching(true);
-    fetch(`http://localhost:5000/api/orders/user/${user._id}`)
+    fetch(`https://earthhandart-1.onrender.com/api/orders/user/${user._id}`)
       .then((res) => {
         if (!res.ok) throw new Error("Failed to fetch orders");
         return res.json();
